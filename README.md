@@ -28,7 +28,7 @@ Dark OSINT Framework for Termux/Linux
 ## Installation
 
 ```bash
-git clone URL_DO_REPOSITORIO
+git clone https://github.com/venceuthegod/Oracle.git
 cd Oracle
 bash install.sh
 ```
@@ -37,8 +37,8 @@ bash install.sh
 
 ## Usage
 
-```bash
-oracle
+```
+bash Oracle.sh
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
