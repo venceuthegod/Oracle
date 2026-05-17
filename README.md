@@ -1,27 +1,55 @@
 # ORACLE
 
-![Version](https://img.shields.io/badge/version-1.0-red)
+![Version](https://img.shields.io/badge/version-2.0-red)
 ![License](https://img.shields.io/badge/license-MIT-darkred)
 ![Platform](https://img.shields.io/badge/platform-Termux-black)
 ![OSINT](https://img.shields.io/badge/OSINT-Framework-red)
 ![Status](https://img.shields.io/badge/status-Active-darkred)
 ![Language](https://img.shields.io/badge/language-Bash-black)
 
-Dark OSINT Framework for Termux/Linux
+> Advanced Dark OSINT Framework for Termux & Linux
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## Preview
+
+```bash
+ ██████╗ ██████╗  █████╗  ██████╗██╗     ███████╗
+██╔═══██╗██╔══██╗██╔══██╗██╔════╝██║     ██╔════╝
+██║   ██║██████╔╝███████║██║     ██║     █████╗
+██║   ██║██╔══██╗██╔══██║██║     ██║     ██╔══╝
+╚██████╔╝██║  ██║██║  ██║╚██████╗███████╗███████╗
+ ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚══════╝
+
+♦ DARK OSINT SYSTEM ♦
+```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Features
 
+### Reconnaissance
 - Username Scanner
 - Email Exposure Check
 - Phone Reputation Lookup
-- Metadata Inspector
-- Domain & IP Info
-- Social Footprint Mapper
+- Whois & Domain History
+- Subdomain Enumeration
+- SSL Certificate Inspector
+- Wayback Machine Scraper
+- Tech Stack Detector
+
+### Network & Infrastructure
+- Port Scanner
+- Domain & IP Intelligence
+- CDN Detection
+- Firewall Detection
+
+### Security & Utilities
 - Password Strength Audit
-- Dark Web Monitor
-- Privacy Risk Scanner
+- Auto Report Generator
+- Logs & Report System
+- Dependency Auto Installer
+- Update Manager
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -30,22 +58,33 @@ Dark OSINT Framework for Termux/Linux
 ```bash
 git clone https://github.com/venceuthegod/Oracle.git
 cd Oracle
-bash install.sh
+chmod +x install.sh
+./install.sh
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Usage
 
+```bash
+chmod +x Oracle.sh
+./Oracle.sh
 ```
-bash Oracle.sh
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## Updating
+
+```bash
+chmod +x update.sh
+./update.sh
 ```
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Reports
 
-All scan results are automatically saved in:
+All generated reports are automatically saved in:
 
 ```bash
 reports/
@@ -56,38 +95,56 @@ reports/
 ## Technologies
 
 - Bash
-- Sherlock
-- ExifTool
+- Python
+- Curl
+- OpenSSL
 - WHOIS
 - DNSUtils
-- Curl
+- Nmap
 - Termux
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## Supported Platforms
+
+- Termux
+- Linux
+- Ubuntu
+- Kali Linux
+- Parrot OS
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Screenshots
 
 ### Main Menu
-![Menu](screenshots/menu.png)
-
-### Username Scanner
-![Scanner](screenshots/scanner.png)
-
-### Reports
-![Reports](screenshots/reports.png)
-
-### Domain & IP Info
-![Domain](screenshots/domain.png)
+![Menu](screenshots/menu.jpg)
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Educational Purpose
 
-Oracle is an educational OSINT framework focused on defensive cybersecurity and public intelligence gathering.
+ORACLE was developed for:
+- educational purposes
+- cybersecurity learning
+- ethical OSINT investigations
+- authorized security research
+
+The developer assumes no responsibility for misuse.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 ## Author
 
-Oracle Framework  
+ORACLE Framework  
 Created by: VenceuTheGod
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## License
+
+MIT License
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+> "Information is the most powerful weapon."

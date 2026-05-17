@@ -1,33 +1,72 @@
-pkg update -y
-pkg upgrade -y
+#!/data/data/com.termux/files/usr/bin/bash
 
-echo "[+] Installing Oracle Dependencies..."
+clear
 
-pkg install git -y
-pkg install curl -y
-pkg install whois -y
-pkg install dnsutils -y
-pkg install exiftool -y
-pkg install python -y
-pkg install ruby -y
-
-echo "[+] Installing Sherlock..."
-
-pip install sherlock-project
-
-echo "[+] Creating Reports Folder..."
-
-mkdir -p reports
-
-echo "[+] Giving Permissions..."
-
-chmod +x Oracle.sh
-
-echo "[+] Creating Global Command..."
-
-cp Oracle.sh $PREFIX/bin/oracle
-chmod +x $PREFIX/bin/oracle
+echo "[+] Updating Termux..."
+pkg update -y && pkg upgrade -y
 
 echo ""
-echo "[+] ORACLE INSTALLED SUCCESSFULLY"
-echo "[+] Start using with: oracle"
+echo "[+] Installing packages..."
+
+pkg install -y \
+bash \
+curl \
+wget \
+git \
+python \
+python-pip \
+openssl \
+openssl-tool \
+whois \
+dnsutils \
+nmap \
+jq \
+grep \
+sed \
+coreutils \
+findutils \
+tar \
+zip \
+unzip \
+nano \
+vim \
+termux-tools \
+inetutils \
+net-tools \
+procps
+
+echo ""
+echo "[+] Installing Python modules..."
+
+pip install --upgrade pip
+
+pip install \
+requests \
+beautifulsoup4 \
+bs4 \
+lxml \
+urllib3 \
+dnspython \
+httpx \
+fake-useragent \
+colorama \
+rich \
+pyfiglet
+
+echo ""
+echo "[+] Creating directories..."
+
+mkdir -p ~/oracle/reports
+mkdir -p ~/oracle/logs
+mkdir -p ~/oracle/temp
+
+echo ""
+echo "[+] Giving permissions..."
+
+chmod -R 777 ~/oracle
+
+echo ""
+echo "[✓] INSTALL COMPLETE!"
+echo ""
+echo "Run with:"
+echo "./Oracle.sh"
