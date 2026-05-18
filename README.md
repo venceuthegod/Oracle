@@ -29,7 +29,7 @@
 ## Features
 
 ### Reconnaissance
-- Username Scanner
+- Massive Username Scanner
 - Email Exposure Check
 - Phone Reputation Lookup
 - Whois & Domain History
@@ -47,9 +47,37 @@
 ### Security & Utilities
 - Password Strength Audit
 - Auto Report Generator
-- Logs & Report System
-- Dependency Auto Installer
-- Update Manager
+- Install & Update System
+- Logs & Report Management
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## Modules
+
+### Username Scanner
+Searches usernames across multiple public platforms including:
+- Social Media
+- Gaming Platforms
+- Developer Platforms
+- Forums
+- Streaming Services
+- Creator Platforms
+- Cybersecurity Communities
+
+### Infrastructure Intelligence
+Collects:
+- WHOIS Data
+- DNS Records
+- SSL Information
+- IP Details
+- CDN Detection
+- Firewall Detection
+
+### Security Utilities
+Provides:
+- Password Strength Analysis
+- Report Generation
+- Public Exposure Analysis
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
@@ -101,6 +129,7 @@ reports/
 - WHOIS
 - DNSUtils
 - Nmap
+- JQ
 - Termux
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -115,7 +144,7 @@ reports/
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-## Screenshots
+## Screenshot
 
 ### Main Menu
 ![Menu](screenshots/menu.jpg)
@@ -126,11 +155,11 @@ reports/
 
 ORACLE was developed for:
 - educational purposes
-- cybersecurity learning
 - ethical OSINT investigations
+- cybersecurity learning
 - authorized security research
 
-The developer assumes no responsibility for misuse.
+The developer assumes no responsibility for misuse or illegal activities.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 

@@ -26,21 +26,21 @@ cat << "EOF"
 EOF
 
 echo -e "${GRAY}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-echo -e "${WHITE}   ♦ DARK OSINT SYSTEM ♦   v2.0 Termux Edition${NC}"
+echo -e "${WHITE}      ♦ ORACLE DARK OSINT FRAMEWORK ♦${NC}"
 echo -e "${GRAY}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
 }
 
 pause_screen() {
 echo ""
-read -p "Pressione ENTER para voltar..."
+read -p "Press ENTER to continue..."
 }
 
 loading() {
-echo -ne "${CYAN}Carregando"
+echo -ne "${CYAN}Loading"
 for i in {1..3}; do
-echo -ne "."
-sleep 0.4
+    echo -ne "."
+    sleep 0.4
 done
 echo -e "${NC}"
 }
@@ -66,7 +66,7 @@ done
 
 pip install requests bs4 >/dev/null 2>&1
 
-echo -e "${GREEN}Dependências instaladas.${NC}"
+echo -e "${GREEN}Dependencies installed successfully.${NC}"
 
 pause_screen
 }
@@ -75,34 +75,85 @@ username_scanner() {
 
 banner
 
-echo -ne "${GREEN}Username: ${WHITE}"
+echo -ne "${GREEN}Username:${WHITE} "
 read user
 
 loading
 
 sites=(
 "https://github.com/$user"
+"https://gitlab.com/$user"
+"https://bitbucket.org/$user"
 "https://instagram.com/$user"
+"https://facebook.com/$user"
 "https://twitter.com/$user"
+"https://x.com/$user"
 "https://reddit.com/u/$user"
 "https://tiktok.com/@$user"
 "https://youtube.com/@$user"
 "https://twitch.tv/$user"
+"https://kick.com/$user"
+"https://steamcommunity.com/id/$user"
+"https://steamcommunity.com/profiles/$user"
+"https://roblox.com/user.aspx?username=$user"
+"https://pinterest.com/$user"
+"https://tumblr.com/$user"
+"https://medium.com/@$user"
+"https://dev.to/$user"
+"https://soundcloud.com/$user"
+"https://open.spotify.com/user/$user"
+"https://last.fm/user/$user"
+"https://t.me/$user"
+"https://keybase.io/$user"
+"https://tryhackme.com/p/$user"
+"https://hackthebox.com/profile/$user"
+"https://replit.com/@$user"
+"https://codepen.io/$user"
+"https://kaggle.com/$user"
+"https://behance.net/$user"
+"https://dribbble.com/$user"
+"https://patreon.com/$user"
+"https://fiverr.com/$user"
+"https://freelancer.com/u/$user"
+"https://about.me/$user"
+"https://vimeo.com/$user"
+"https://deviantart.com/$user"
+"https://bandcamp.com/$user"
+"https://goodreads.com/$user"
+"https://chess.com/member/$user"
+"https://lichess.org/@/$user"
+"https://producthunt.com/@$user"
+"https://docker.com/u/$user"
+"https://hub.docker.com/u/$user"
+"https://pastebin.com/u/$user"
+"https://disqus.com/by/$user"
+"https://etsy.com/shop/$user"
+"https://ebay.com/usr/$user"
+"https://forums.whirlpool.net.au/user/$user"
 )
 
 echo ""
 
+total_found=0
+
 for url in "${sites[@]}"; do
 
-code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
+code=$(curl -L -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" "$url")
 
-if [[ "$code" == "200" ]]; then
-echo -e "${GREEN}[FOUND]${NC} $url"
-else
-echo -e "${RED}[NOT FOUND]${NC} $url"
+if [[ "$code" == "200" || "$code" == "301" || "$code" == "302" ]]; then
+    echo -e "${GREEN}[FOUND]${NC} $url"
+    ((total_found++))
 fi
 
 done
+
+echo ""
+
+echo -e "${CYAN}Profiles Found:${NC} $total_found"
+
+if [[ $total_found -eq 0 ]]; then
+    echo -e "${RED}No public profiles detected.${NC}"
+fi
 
 pause_screen
 }
@@ -111,7 +162,7 @@ email_check() {
 
 banner
 
-echo -ne "${GREEN}Email: ${WHITE}"
+echo -ne "${GREEN}Email:${WHITE} "
 read email
 
 loading
@@ -119,20 +170,17 @@ loading
 domain=$(echo "$email" | cut -d '@' -f2)
 
 echo ""
-echo -e "${WHITE}Domínio:${NC} $domain"
+echo -e "${WHITE}Domain:${NC} $domain"
 echo ""
 
 mx=$(dig +short MX "$domain")
 
 if [[ -n "$mx" ]]; then
-echo -e "${GREEN}MX Records encontrados:${NC}"
-echo "$mx"
+    echo -e "${GREEN}MX Records Found:${NC}"
+    echo "$mx"
 else
-echo -e "${RED}Nenhum MX encontrado.${NC}"
+    echo -e "${RED}No MX records found.${NC}"
 fi
-
-echo ""
-echo -e "${YELLOW}Verificação HIBP removida pois API free morreu.${NC}"
 
 pause_screen
 }
@@ -141,17 +189,17 @@ phone_lookup() {
 
 banner
 
-echo -ne "${GREEN}Número: ${WHITE}"
+echo -ne "${GREEN}Phone Number:${WHITE} "
 read number
 
 loading
 
 echo ""
-echo -e "${WHITE}Número:${NC} $number"
+echo -e "${WHITE}Number:${NC} $number"
 echo ""
-echo -e "${YELLOW}Use:${NC}"
-echo "https://truecaller.com"
-echo "https://sync.me"
+echo -e "${CYAN}Suggested Services:${NC}"
+echo "• https://truecaller.com"
+echo "• https://sync.me"
 
 pause_screen
 }
@@ -160,7 +208,7 @@ whois_lookup() {
 
 banner
 
-echo -ne "${GREEN}Domínio: ${WHITE}"
+echo -ne "${GREEN}Domain:${WHITE} "
 read domain
 
 loading
@@ -177,7 +225,7 @@ subdomain_enum() {
 
 banner
 
-echo -ne "${GREEN}Domínio: ${WHITE}"
+echo -ne "${GREEN}Domain:${WHITE} "
 read domain
 
 loading
@@ -193,7 +241,7 @@ host="$sub.$domain"
 ip=$(dig +short "$host" | head -1)
 
 if [[ -n "$ip" ]]; then
-echo -e "${GREEN}[FOUND]${NC} $host -> $ip"
+    echo -e "${GREEN}[FOUND]${NC} $host -> $ip"
 fi
 
 done
@@ -205,7 +253,7 @@ ssl_inspector() {
 
 banner
 
-echo -ne "${GREEN}Domínio: ${WHITE}"
+echo -ne "${GREEN}Domain:${WHITE} "
 read domain
 
 loading
@@ -222,7 +270,7 @@ wayback_scraper() {
 
 banner
 
-echo -ne "${GREEN}Domínio: ${WHITE}"
+echo -ne "${GREEN}Target Domain:${WHITE} "
 read target
 
 loading
@@ -230,7 +278,7 @@ loading
 echo ""
 
 curl -s \
-"http://web.archive.org/cdx/search/cdx?url=$target&output=text&limit=10"
+"http://web.archive.org/cdx/search/cdx?url=$target&output=text&limit=15"
 
 pause_screen
 }
@@ -239,7 +287,7 @@ tech_detector() {
 
 banner
 
-echo -ne "${GREEN}URL: ${WHITE}"
+echo -ne "${GREEN}Target URL:${WHITE} "
 read url
 
 loading
@@ -255,22 +303,22 @@ echo "$headers" | grep -iE \
 
 echo ""
 
-echo -e "${CYAN}TECNOLOGIAS:${NC}"
+echo -e "${CYAN}DETECTED TECHNOLOGIES:${NC}"
 
 if echo "$body" | grep -qi "wordpress"; then
-echo -e "${GREEN}WordPress${NC}"
+    echo -e "${GREEN}WordPress Detected${NC}"
 fi
 
 if echo "$body" | grep -qi "react"; then
-echo -e "${GREEN}React${NC}"
+    echo -e "${GREEN}React Detected${NC}"
 fi
 
 if echo "$body" | grep -qi "vue"; then
-echo -e "${GREEN}Vue${NC}"
+    echo -e "${GREEN}Vue Detected${NC}"
 fi
 
 if echo "$body" | grep -qi "cloudflare"; then
-echo -e "${GREEN}Cloudflare${NC}"
+    echo -e "${GREEN}Cloudflare Detected${NC}"
 fi
 
 pause_screen
@@ -280,7 +328,7 @@ port_scanner() {
 
 banner
 
-echo -ne "${GREEN}IP/Host: ${WHITE}"
+echo -ne "${GREEN}IP / Host:${WHITE} "
 read target
 
 loading
@@ -291,11 +339,11 @@ echo ""
 
 for port in "${ports[@]}"; do
 
-timeout 1 bash -c "echo >/dev/tcp/$target/$port" 2>/dev/null
+    timeout 1 bash -c "echo >/dev/tcp/$target/$port" 2>/dev/null
 
-if [[ $? == 0 ]]; then
-echo -e "${GREEN}[OPEN]${NC} Porta $port"
-fi
+    if [[ $? == 0 ]]; then
+        echo -e "${GREEN}[OPEN]${NC} Port $port"
+    fi
 
 done
 
@@ -306,7 +354,7 @@ ip_info() {
 
 banner
 
-echo -ne "${GREEN}IP ou domínio: ${WHITE}"
+echo -ne "${GREEN}IP or Domain:${WHITE} "
 read target
 
 loading
@@ -314,7 +362,7 @@ loading
 ip=$(dig +short "$target" | head -1)
 
 if [[ -z "$ip" ]]; then
-ip="$target"
+    ip="$target"
 fi
 
 echo ""
@@ -330,25 +378,39 @@ cdn_finder() {
 
 banner
 
-echo -ne "${GREEN}Domínio: ${WHITE}"
+echo -ne "${GREEN}Domain:${WHITE} "
 read domain
 
 loading
 
-headers=$(curl -sI "https://$domain")
-
 echo ""
 
-if echo "$headers" | grep -qi cloudflare; then
-echo -e "${GREEN}Cloudflare detectado${NC}"
+headers=$(curl -sI -A "Mozilla/5.0" "https://$domain")
+
+found=0
+
+if echo "$headers" | grep -qi "cloudflare"; then
+    echo -e "${GREEN}[CDN DETECTED] Cloudflare${NC}"
+    found=1
 fi
 
-if echo "$headers" | grep -qi cloudfront; then
-echo -e "${GREEN}CloudFront detectado${NC}"
+if echo "$headers" | grep -qi "cloudfront"; then
+    echo -e "${GREEN}[CDN DETECTED] Amazon CloudFront${NC}"
+    found=1
 fi
 
-if echo "$headers" | grep -qi fastly; then
-echo -e "${GREEN}Fastly detectado${NC}"
+if echo "$headers" | grep -qi "fastly"; then
+    echo -e "${GREEN}[CDN DETECTED] Fastly${NC}"
+    found=1
+fi
+
+if echo "$headers" | grep -qi "akamai"; then
+    echo -e "${GREEN}[CDN DETECTED] Akamai${NC}"
+    found=1
+fi
+
+if [[ $found -eq 0 ]]; then
+    echo -e "${RED}No CDN detected.${NC}"
 fi
 
 pause_screen
@@ -358,25 +420,39 @@ firewall_detector() {
 
 banner
 
-echo -ne "${GREEN}URL: ${WHITE}"
+echo -ne "${GREEN}Target URL:${WHITE} "
 read url
 
 loading
 
-headers=$(curl -sI "$url")
-
 echo ""
 
-if echo "$headers" | grep -qi cloudflare; then
-echo -e "${GREEN}Cloudflare WAF${NC}"
+headers=$(curl -sI -A "Mozilla/5.0" "$url")
+
+found=0
+
+if echo "$headers" | grep -qi "cloudflare"; then
+    echo -e "${GREEN}[WAF DETECTED] Cloudflare${NC}"
+    found=1
 fi
 
-if echo "$headers" | grep -qi sucuri; then
-echo -e "${GREEN}Sucuri WAF${NC}"
+if echo "$headers" | grep -qi "sucuri"; then
+    echo -e "${GREEN}[WAF DETECTED] Sucuri${NC}"
+    found=1
 fi
 
-if echo "$headers" | grep -qi incapsula; then
-echo -e "${GREEN}Incapsula WAF${NC}"
+if echo "$headers" | grep -qi "incapsula"; then
+    echo -e "${GREEN}[WAF DETECTED] Incapsula${NC}"
+    found=1
+fi
+
+if echo "$headers" | grep -qi "akamai"; then
+    echo -e "${GREEN}[WAF DETECTED] Akamai${NC}"
+    found=1
+fi
+
+if [[ $found -eq 0 ]]; then
+    echo -e "${RED}No firewall detected.${NC}"
 fi
 
 pause_screen
@@ -386,7 +462,7 @@ password_audit() {
 
 banner
 
-echo -ne "${GREEN}Senha: ${WHITE}"
+echo -ne "${GREEN}Password:${WHITE} "
 read -s pass
 
 echo ""
@@ -404,11 +480,11 @@ score=0
 echo ""
 
 if [[ $score -le 2 ]]; then
-echo -e "${RED}Senha fraca${NC}"
+    echo -e "${RED}Weak Password${NC}"
 elif [[ $score -le 4 ]]; then
-echo -e "${YELLOW}Senha média${NC}"
+    echo -e "${YELLOW}Medium Strength Password${NC}"
 else
-echo -e "${GREEN}Senha forte${NC}"
+    echo -e "${GREEN}Strong Password${NC}"
 fi
 
 pause_screen
@@ -418,7 +494,7 @@ auto_report() {
 
 banner
 
-echo -ne "${GREEN}Nome do relatório: ${WHITE}"
+echo -ne "${GREEN}Report Name:${WHITE} "
 read name
 
 loading
@@ -428,18 +504,17 @@ mkdir -p reports
 file="reports/${name}.txt"
 
 echo "ORACLE REPORT" > "$file"
-echo "Gerado em: $(date)" >> "$file"
+echo "Generated: $(date)" >> "$file"
 
 echo ""
-
-echo -e "${GREEN}Relatório salvo:${NC} $file"
+echo -e "${GREEN}Report saved:${NC} $file"
 
 pause_screen
 }
 
 menu() {
 
-echo -e "${WHITE}RECONHECIMENTO${NC}"
+echo -e "${WHITE}RECONNAISSANCE${NC}"
 
 printf "${RED}[01]${NC} Username Scanner          "
 printf "${RED}[02]${NC} Email Exposure Check\n"
@@ -454,23 +529,23 @@ printf "${RED}[07]${NC} Wayback Machine Scraper   "
 printf "${RED}[08]${NC} Tech Stack Detector\n"
 
 echo ""
-echo -e "${WHITE}REDE & INFRAESTRUTURA${NC}"
+echo -e "${WHITE}NETWORK & INFRASTRUCTURE${NC}"
 
 printf "${RED}[09]${NC} Port Scanner              "
-printf "${RED}[10]${NC} Domain & IP Info\n"
+printf "${RED}[10]${NC} Domain & IP Intelligence\n"
 
 printf "${RED}[11]${NC} CDN & Hosting Finder      "
 printf "${RED}[12]${NC} Firewall Detector\n"
 
 echo ""
-echo -e "${WHITE}SEGURANÇA & UTILITÁRIOS${NC}"
+echo -e "${WHITE}SECURITY & UTILITIES${NC}"
 
 printf "${RED}[13]${NC} Password Strength Audit   "
 printf "${RED}[14]${NC} Auto Report Generator\n"
 
 printf "${RED}[15]${NC} Install Dependencies\n"
 
-printf "${RED}[00]${NC} EXIT HELL\n"
+printf "${RED}[00]${NC} EXIT\n"
 
 echo ""
 echo -e "${GRAY}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
@@ -553,7 +628,7 @@ exit
 ;;
 
 *)
-echo -e "${RED}Opção inválida.${NC}"
+echo -e "${RED}Invalid option.${NC}"
 sleep 1
 ;;
 
