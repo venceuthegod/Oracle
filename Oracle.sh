@@ -8,6 +8,31 @@ CYAN='\033[1;36m'
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
+# PROXY ROTATION SYSTEM
+
+proxies=(
+"http://157.90.10.15:6530"
+"http://157.90.10.15:3525"
+"http://157.90.10.15:5540"
+"http://157.90.10.15:57520"
+"http://89.58.55.33:80"
+"socks4://85.192.29.60:1080"
+"socks5://134.122.64.174:1080"
+"http://47.91.65.23:3128"
+"http://85.121.53.198:80"
+"http://185.85.111.18:80"
+)
+
+proxy=${proxies[$RANDOM % ${#proxies[@]}]}
+
+export http_proxy="$proxy"
+export https_proxy="$proxy"
+
+echo -e "${CYAN}Current Proxy:${NC} $proxy"
+
+
+USER_AGENT="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/123 Safari/537.36"
+
 banner() {
 
 clear
@@ -16,17 +41,17 @@ echo -e "${RED}"
 
 cat << "EOF"
 
- ██████╗ ██████╗  █████╗  ██████╗██╗     ███████╗
+██████╗ ██████╗  █████╗  ██████╗██╗     ███████╗
 ██╔═══██╗██╔══██╗██╔══██╗██╔════╝██║     ██╔════╝
 ██║   ██║██████╔╝███████║██║     ██║     █████╗
 ██║   ██║██╔══██╗██╔══██║██║     ██║     ██╔══╝
 ╚██████╔╝██║  ██║██║  ██║╚██████╗███████╗███████╗
- ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚══════╝
+╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚══════╝
 
 EOF
 
 echo -e "${GRAY}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
-echo -e "${WHITE}      ♦ ORACLE DARK OSINT FRAMEWORK ♦${NC}"
+echo -e "${WHITE}               ORACLE OSINT SYSTEM  ${NC}"
 echo -e "${GRAY}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 echo ""
 }
@@ -39,8 +64,8 @@ read -p "Press ENTER to continue..."
 loading() {
 echo -ne "${CYAN}Loading"
 for i in {1..3}; do
-    echo -ne "."
-    sleep 0.4
+echo -ne "."
+sleep 0.4
 done
 echo -e "${NC}"
 }
@@ -86,7 +111,7 @@ sites=(
 "https://bitbucket.org/$user"
 "https://instagram.com/$user"
 "https://facebook.com/$user"
-"https://twitter.com/$user"
+"https://discord.com/$user"
 "https://x.com/$user"
 "https://reddit.com/u/$user"
 "https://tiktok.com/@$user"
@@ -141,8 +166,8 @@ for url in "${sites[@]}"; do
 code=$(curl -L -s -o /dev/null -w "%{http_code}" -A "Mozilla/5.0" "$url")
 
 if [[ "$code" == "200" || "$code" == "301" || "$code" == "302" ]]; then
-    echo -e "${GREEN}[FOUND]${NC} $url"
-    ((total_found++))
+echo -e "${GREEN}[FOUND]${NC} $url"
+((total_found++))
 fi
 
 done
@@ -152,7 +177,7 @@ echo ""
 echo -e "${CYAN}Profiles Found:${NC} $total_found"
 
 if [[ $total_found -eq 0 ]]; then
-    echo -e "${RED}No public profiles detected.${NC}"
+echo -e "${RED}No public profiles detected.${NC}"
 fi
 
 pause_screen
@@ -176,10 +201,10 @@ echo ""
 mx=$(dig +short MX "$domain")
 
 if [[ -n "$mx" ]]; then
-    echo -e "${GREEN}MX Records Found:${NC}"
-    echo "$mx"
+echo -e "${GREEN}MX Records Found:${NC}"
+echo "$mx"
 else
-    echo -e "${RED}No MX records found.${NC}"
+echo -e "${RED}No MX records found.${NC}"
 fi
 
 pause_screen
@@ -241,7 +266,7 @@ host="$sub.$domain"
 ip=$(dig +short "$host" | head -1)
 
 if [[ -n "$ip" ]]; then
-    echo -e "${GREEN}[FOUND]${NC} $host -> $ip"
+echo -e "${GREEN}[FOUND]${NC} $host -> $ip"
 fi
 
 done
@@ -306,19 +331,19 @@ echo ""
 echo -e "${CYAN}DETECTED TECHNOLOGIES:${NC}"
 
 if echo "$body" | grep -qi "wordpress"; then
-    echo -e "${GREEN}WordPress Detected${NC}"
+echo -e "${GREEN}WordPress Detected${NC}"
 fi
 
 if echo "$body" | grep -qi "react"; then
-    echo -e "${GREEN}React Detected${NC}"
+echo -e "${GREEN}React Detected${NC}"
 fi
 
 if echo "$body" | grep -qi "vue"; then
-    echo -e "${GREEN}Vue Detected${NC}"
+echo -e "${GREEN}Vue Detected${NC}"
 fi
 
 if echo "$body" | grep -qi "cloudflare"; then
-    echo -e "${GREEN}Cloudflare Detected${NC}"
+echo -e "${GREEN}Cloudflare Detected${NC}"
 fi
 
 pause_screen
@@ -339,11 +364,11 @@ echo ""
 
 for port in "${ports[@]}"; do
 
-    timeout 1 bash -c "echo >/dev/tcp/$target/$port" 2>/dev/null
+timeout 1 bash -c "echo >/dev/tcp/$target/$port" 2>/dev/null  
 
-    if [[ $? == 0 ]]; then
-        echo -e "${GREEN}[OPEN]${NC} Port $port"
-    fi
+if [[ $? == 0 ]]; then  
+    echo -e "${GREEN}[OPEN]${NC} Port $port"  
+fi
 
 done
 
@@ -362,7 +387,7 @@ loading
 ip=$(dig +short "$target" | head -1)
 
 if [[ -z "$ip" ]]; then
-    ip="$target"
+ip="$target"
 fi
 
 echo ""
@@ -390,27 +415,27 @@ headers=$(curl -sI -A "Mozilla/5.0" "https://$domain")
 found=0
 
 if echo "$headers" | grep -qi "cloudflare"; then
-    echo -e "${GREEN}[CDN DETECTED] Cloudflare${NC}"
-    found=1
+echo -e "${GREEN}[CDN DETECTED] Cloudflare${NC}"
+found=1
 fi
 
 if echo "$headers" | grep -qi "cloudfront"; then
-    echo -e "${GREEN}[CDN DETECTED] Amazon CloudFront${NC}"
-    found=1
+echo -e "${GREEN}[CDN DETECTED] Amazon CloudFront${NC}"
+found=1
 fi
 
 if echo "$headers" | grep -qi "fastly"; then
-    echo -e "${GREEN}[CDN DETECTED] Fastly${NC}"
-    found=1
+echo -e "${GREEN}[CDN DETECTED] Fastly${NC}"
+found=1
 fi
 
 if echo "$headers" | grep -qi "akamai"; then
-    echo -e "${GREEN}[CDN DETECTED] Akamai${NC}"
-    found=1
+echo -e "${GREEN}[CDN DETECTED] Akamai${NC}"
+found=1
 fi
 
 if [[ $found -eq 0 ]]; then
-    echo -e "${RED}No CDN detected.${NC}"
+echo -e "${RED}No CDN detected.${NC}"
 fi
 
 pause_screen
@@ -432,27 +457,27 @@ headers=$(curl -sI -A "Mozilla/5.0" "$url")
 found=0
 
 if echo "$headers" | grep -qi "cloudflare"; then
-    echo -e "${GREEN}[WAF DETECTED] Cloudflare${NC}"
-    found=1
+echo -e "${GREEN}[WAF DETECTED] Cloudflare${NC}"
+found=1
 fi
 
 if echo "$headers" | grep -qi "sucuri"; then
-    echo -e "${GREEN}[WAF DETECTED] Sucuri${NC}"
-    found=1
+echo -e "${GREEN}[WAF DETECTED] Sucuri${NC}"
+found=1
 fi
 
 if echo "$headers" | grep -qi "incapsula"; then
-    echo -e "${GREEN}[WAF DETECTED] Incapsula${NC}"
-    found=1
+echo -e "${GREEN}[WAF DETECTED] Incapsula${NC}"
+found=1
 fi
 
 if echo "$headers" | grep -qi "akamai"; then
-    echo -e "${GREEN}[WAF DETECTED] Akamai${NC}"
-    found=1
+echo -e "${GREEN}[WAF DETECTED] Akamai${NC}"
+found=1
 fi
 
 if [[ $found -eq 0 ]]; then
-    echo -e "${RED}No firewall detected.${NC}"
+echo -e "${RED}No firewall detected.${NC}"
 fi
 
 pause_screen
@@ -480,11 +505,11 @@ score=0
 echo ""
 
 if [[ $score -le 2 ]]; then
-    echo -e "${RED}Weak Password${NC}"
+echo -e "${RED}Weak Password${NC}"
 elif [[ $score -le 4 ]]; then
-    echo -e "${YELLOW}Medium Strength Password${NC}"
+echo -e "${YELLOW}Medium Strength Password${NC}"
 else
-    echo -e "${GREEN}Strong Password${NC}"
+echo -e "${GREEN}Strong Password${NC}"
 fi
 
 pause_screen
@@ -550,7 +575,7 @@ printf "${RED}[00]${NC} EXIT\n"
 echo ""
 echo -e "${GRAY}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
 
-echo -ne "${RED}[Oracle@Darkness]▶ ${NC}"
+echo -ne "${RED}[Oracle@Oracle]▶ ${NC}"
 }
 
 while true; do
@@ -598,38 +623,33 @@ tech_detector
 port_scanner
 ;;
 
-10)
+10|10)
 ip_info
 ;;
 
-11)
+11|11)
 cdn_finder
 ;;
 
-12)
+12|12)
 firewall_detector
 ;;
 
-13)
+13|13)
 password_audit
 ;;
 
-14)
+14|14)
 auto_report
 ;;
 
-15)
+15|15)
 install_deps
 ;;
 
 0|00)
 clear
 exit
-;;
-
-*)
-echo -e "${RED}Invalid option.${NC}"
-sleep 1
 ;;
 
 esac
