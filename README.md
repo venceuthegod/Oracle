@@ -9,7 +9,7 @@
 
 > Advanced Dark OSINT Framework for Termux & Linux
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Preview
 
@@ -21,10 +21,10 @@
 ╚██████╔╝██║  ██║██║  ██║╚██████╗███████╗███████╗
  ╚═════╝ ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝╚══════╝╚══════╝
 
-♦ DARK OSINT SYSTEM ♦
+DARK OSINT SYSTEM
 ```
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Features
 
@@ -50,7 +50,7 @@
 - Install & Update System
 - Logs & Report Management
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Modules
 
@@ -79,7 +79,7 @@ Provides:
 - Report Generation
 - Public Exposure Analysis
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Installation
 
@@ -90,7 +90,7 @@ chmod +x install.sh
 ./install.sh
 ```
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Usage
 
@@ -99,7 +99,7 @@ chmod +x Oracle.sh
 ./Oracle.sh
 ```
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Updating
 
@@ -108,7 +108,7 @@ chmod +x update.sh
 ./update.sh
 ```
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Reports
 
@@ -118,7 +118,7 @@ All generated reports are automatically saved in:
 reports/
 ```
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Technologies
 
@@ -132,7 +132,7 @@ reports/
 - JQ
 - Termux
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Supported Platforms
 
@@ -142,14 +142,14 @@ reports/
 - Kali Linux
 - Parrot OS
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Screenshot
 
 ### Main Menu
 ![Menu](screenshots/menu.jpg)
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Educational Purpose
 
@@ -161,19 +161,19 @@ ORACLE was developed for:
 
 The developer assumes no responsibility for misuse or illegal activities.
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## Author
 
 ORACLE Framework  
 Created by: VenceuTheGod
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 ## License
 
 MIT License
 
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
 
 > "Information is the most powerful weapon."
